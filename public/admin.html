@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | DisasterPrep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+  <main>
+  <section class="admin-dashboard-section">
+      <h2 class="admin-dashboard-title">Admin Dashboard</h2>
+      <p class="admin-dashboard-desc">Manage users, content, alerts, and view analytics for your disaster preparedness platform.</p>
+
+      <div class="dashboard-grid admin-dashboard-grid" id="dashboardGrid">
+        <!-- User Management -->
+  <div class="dashboard-card admin-dashboard-card">
+          <h4>User Management</h4>
+          <ul style="text-align:left; margin:0; padding-left:1.1em; font-size:1rem;">
+            <li>View, add, edit, or remove users</li>
+            <li>Assign/change user roles</li>
+            <li>See user activity logs</li>
+          </ul>
+          <button style="margin-top:1rem;">Manage Users</button>
+        </div>
+        <!-- Content Management -->
+  <div class="dashboard-card admin-dashboard-card alt-bg">
+          <h4>Content Management</h4>
+          <ul style="text-align:left; margin:0; padding-left:1.1em; font-size:1rem;">
+            <li>Add/edit modules, quizzes, drills</li>
+            <li>Upload resources & fun facts</li>
+            <li>Manage alert types</li>
+          </ul>
+          <button style="margin-top:1rem;">Manage Content</button>
+        </div>
+        <!-- Analytics & Reports -->
+  <div class="dashboard-card admin-dashboard-card">
+          <h4>Analytics & Reports</h4>
+          <ul style="text-align:left; margin:0; padding-left:1.1em; font-size:1rem;">
+            <li>View engagement & scores</li>
+            <li>Download CSV/PDF reports</li>
+            <li>Visualize with charts</li>
+          </ul>
+          <button style="margin-top:1rem;">View Analytics</button>
+        </div>
+        <!-- Alert & Notification Controls -->
+  <div class="dashboard-card admin-dashboard-card alt-bg">
+          <h4>Alert & Notification Controls</h4>
+          <ul style="text-align:left; margin:0; padding-left:1.1em; font-size:1rem;">
+            <li>Send real-time alerts</li>
+            <li>Schedule alerts/drills</li>
+            <li>Manage alert templates</li>
+          </ul>
+          <button style="margin-top:1rem;">Manage Alerts</button>
+        </div>
+        <!-- Feedback & Support -->
+  <div class="dashboard-card admin-dashboard-card">
+          <h4>Feedback & Support</h4>
+          <ul style="text-align:left; margin:0; padding-left:1.1em; font-size:1rem;">
+            <li>View/respond to feedback</li>
+            <li>Manage FAQs & help</li>
+          </ul>
+          <button style="margin-top:1rem;">View Feedback</button>
+        </div>
+        <!-- Customization -->
+  <div class="dashboard-card admin-dashboard-card alt-bg">
+          <h4>Customization</h4>
+          <ul style="text-align:left; margin:0; padding-left:1.1em; font-size:1rem;">
+            <li>Change site theme/logo</li>
+            <li>Configure accessibility</li>
+          </ul>
+          <button style="margin-top:1rem;">Customize Site</button>
+        </div>
+        <!-- Audit & Security -->
+  <div class="dashboard-card admin-dashboard-card">
+          <h4>Audit & Security</h4>
+          <ul style="text-align:left; margin:0; padding-left:1.1em; font-size:1rem;">
+            <li>View login/security logs</li>
+            <li>Set password policies</li>
+            <li>Enable 2FA</li>
+          </ul>
+          <button style="margin-top:1rem;">Security Settings</button>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('service-worker.js').then(function(reg) {
+          console.log('Service Worker registered!', reg);
+        }).catch(function(err) {
+          console.log('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</html>

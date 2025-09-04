@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation | DisasterPrep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+  <main>
+    <section>
+      <h2>Virtual Drills & Simulations</h2>
+      <p>Experience disaster scenarios and learn how to respond safely. Try the interactive earthquake drill below!</p>
+      <div class="simulation-anim" id="sim-drill-info">
+        <strong>Why do drills matter?</strong><br>
+        Practicing drills helps you remember what to do in a real emergency. It builds confidence and keeps everyone safer!
+      </div>
+      <div class="drill-controls">
+        <button class="drill-btn" data-drill="earthquake" id="start-earthquake-drill">Start Earthquake Drill</button>
+        <button class="drill-btn" data-drill="flood" id="start-flood-drill">Start Flood Drill</button>
+        <button class="drill-btn" data-drill="fire" id="start-fire-drill">Start Fire Drill</button>
+        <button class="drill-btn" data-drill="cyclone" id="start-cyclone-drill">Start Cyclone Drill</button>
+        <button class="drill-btn" data-drill="tsunami" id="start-tsunami-drill">Start Tsunami Drill</button>
+      </div>
+      <div id="drill-area" class="hidden">
+        <div id="drill-timer"></div>
+        <div id="drill-step"></div>
+        <div id="drill-choices"></div>
+        <div id="drill-feedback"></div>
+        <button id="next-drill-btn" class="hidden">Next Step</button>
+        <div id="drill-badge" class="hidden" style="margin-top:1rem;"></div>
+      </div>
+      <div class="roleplay">
+        <h4>Role-play Exercise</h4>
+        <p>Pretend you are in a classroom during an earthquake. Where do you go? What do you do?</p>
+        <ul>
+          <li>Find the nearest safe spot (under a desk or table)</li>
+          <li>Help your friends if they are scared</li>
+          <li>Wait for the teacher's instructions</li>
+        </ul>
+      </div>
+      <div class="simulation-tips">
+        <h4>Simulation Tips</h4>
+        <ul>
+          <li>Stay calm and listen for instructions</li>
+          <li>Practice makes perfect—repeat drills regularly</li>
+          <li>Talk about what you learned with your family</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('service-worker.js').then(function(reg) {
+          console.log('Service Worker registered!', reg);
+        }).catch(function(err) {
+          console.log('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerts | DisasterPrep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+  <main>
+    <section class="module-card" style="max-width: 700px; margin: 2.5rem auto; color:#18181b;">
+      <h2 style="color:#a21caf;">Real-time Alerts</h2>
+      <p style="font-size:1.15rem;color:#18181b;">Stay informed! Simulate alerts, learn what to do, and test your knowledge.</p>
+
+      <!-- Live Alert Simulation -->
+      <div class="alert-sim-section quiz-section" style="margin-bottom:1.5rem;">
+  <label for="alert-type-select"><b style="color:#000;">Simulate an Alert:</b></label>
+        <select id="alert-type-select">
+          <option value="earthquake">🌎 Earthquake Warning</option>
+          <option value="flood">💧 Flood Alert</option>
+          <option value="fire">🔥 Fire Alert</option>
+          <option value="cyclone">🌀 Cyclone Alert</option>
+          <option value="tsunami">🌊 Tsunami Warning</option>
+        </select>
+        <select id="alert-severity-select">
+          <option value="advisory">Advisory</option>
+          <option value="watch">Watch</option>
+          <option value="warning">Warning</option>
+        </select>
+        <button id="simulate-alert-btn">Show Alert</button>
+      </div>
+      <div id="alert-area" class="hidden alert-anim" style="margin-bottom:1.5rem;">[Alert Placeholder]</div>
+
+      <!-- Alert History -->
+      <div class="alert-history-section quiz-section" style="margin-bottom:1.5rem; color:#1e293b;">
+        <h4 style="color:#2563eb;">Alert History</h4>
+        <ul id="alert-history-list" class="alert-history-list"></ul>
+      </div>
+
+      <!-- Preparedness Checklist -->
+      <div class="alert-checklist-section quiz-section" style="margin-bottom:1.5rem; color:#1e293b;">
+        <h4 style="color:#2563eb;">Preparedness Checklist</h4>
+        <ul id="alert-checklist"></ul>
+      </div>
+
+      <!-- Severity Levels -->
+      <div class="alert-severity-section quiz-section" style="margin-bottom:1.5rem; color:#1e293b;">
+        <h4 style="color:#a21caf;">Alert Severity Levels</h4>
+        <ul>
+          <li><span class="severity-badge advisory" style="background:#fffbe7;color:#a21caf;font-weight:bold;">Advisory</span>: <span style="color:#18181b;">Be aware, stay informed.</span></li>
+          <li><span class="severity-badge watch" style="background:#a3cef1;color:#18181b;font-weight:bold;">Watch</span>: <span style="color:#18181b;">Conditions are possible, prepare to act.</span></li>
+          <li><span class="severity-badge warning" style="background:#ffb4a2;color:#fff;font-weight:bold;">Warning</span>: <span style="color:#b91c1c;">Take action now, danger is imminent.</span></li>
+        </ul>
+      </div>
+
+      <!-- Accessibility Tips -->
+      <div class="alert-accessibility-section quiz-section" style="margin-bottom:1.5rem; color:#1e293b;">
+        <h4 style="color:#a21caf;">Accessibility in Alerts</h4>
+        <ul>
+          <li><span style="color:#18181b;">Visual: Flashing lights, color codes</span></li>
+          <li><span style="color:#18181b;">Audio: Loud sounds, spoken messages</span></li>
+          <li><span style="color:#18181b;">Vibration: For mobile devices</span></li>
+        </ul>
+      </div>
+
+      <!-- Alert Quiz -->
+      <div class="alert-quiz-section quiz-section" style="margin-bottom:1.5rem; color:#1e293b;">
+        <h4 style="color:#2563eb;">Quick Quiz: What would you do?</h4>
+        <div id="alert-quiz-question"></div>
+        <div id="alert-quiz-options"></div>
+        <div id="alert-quiz-feedback"></div>
+        <button id="next-alert-quiz-btn" class="hidden">Next</button>
+        <div id="alert-quiz-badge" class="hidden" style="margin-top:1rem;"></div>
+      </div>
+
+      <!-- Official Resources -->
+      <div class="alert-resources-section quiz-section" style="margin-bottom:1.5rem; color:#1e293b;">
+        <h4 style="color:#a21caf;">Learn More</h4>
+        <ul>
+          <li><a href="https://ndma.gov.in/" target="_blank" style="color:#2563eb;font-weight:600;">National Disaster Management Authority (India)</a></li>
+          <li><a href="https://www.ready.gov/alerts" target="_blank" style="color:#2563eb;font-weight:600;">Ready.gov: Emergency Alerts</a></li>
+          <li><a href="https://www.unisdr.org/" target="_blank" style="color:#2563eb;font-weight:600;">UNDRR: United Nations Disaster Risk Reduction</a></li>
+        </ul>
+      </div>
+
+      <div class="alert-fun-fact fun-fact" style="background:#fffbe7;color:#a21caf;border-left:4px solid #ffb4a2;padding:0.7rem 1.2rem;margin-top:1.5rem;border-radius:0 10px 10px 0;box-shadow:0 2px 8px rgba(255,180,162,0.13);font-weight:bold;">
+        <strong>Did you know?</strong> Early warning systems can save thousands of lives!
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('service-worker.js').then(function(reg) {
+          console.log('Service Worker registered!', reg);
+        }).catch(function(err) {
+          console.log('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</html>

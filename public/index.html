@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Preparedness Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+  <header>
+    <h1>Disaster Preparedness Platform</h1>
+    <h1>Be Ready. Be Safe.</h1>
+    <p>Interactive disaster education for schools and families.</p>
+  </header>
+  <main>
+    <section id="learning">
+  <h2>Learning Modules</h2>
+      <div class="modules-grid">
+        <div class="module-card earthquake">
+          <div class="icon">🌎</div>
+          <h3>Earthquakes</h3>
+          <p>Learn what to do when the ground shakes!<br><span class="tip">Tip: Drop, Cover, and Hold On!</span>
+            <button class="tts-btn" onclick="speakTip('Drop, Cover, and Hold On!')" title="Hear this tip">🔊</button>
+          </p>
+          <ul>
+            <li>Stay away from windows</li>
+            <li>Protect your head</li>
+            <li>Practice drills at school/home</li>
+          </ul>
+          <div class="fun-fact">Did you know? Most earthquakes last less than a minute!</div>
+        </div>
+        <div class="module-card flood">
+          <div class="icon">💧</div>
+          <h3>Floods</h3>
+          <p>What to do if water rises?<br><span class="tip">Tip: Move to higher ground!</span>
+            <button class="tts-btn" onclick="speakTip('Move to higher ground!')" title="Hear this tip">🔊</button>
+          </p>
+          <ul>
+            <li>Never walk or drive through flood water</li>
+            <li>Keep emergency kit ready</li>
+            <li>Listen to weather alerts</li>
+          </ul>
+          <div class="fun-fact">Did you know? Floods are the most common natural disaster!</div>
+        </div>
+        <div class="module-card fire">
+          <div class="icon">🔥</div>
+          <h3>Fires</h3>
+          <p>How to stay safe from fire?<br><span class="tip">Tip: Stop, Drop, and Roll!</span>
+            <button class="tts-btn" onclick="speakTip('Stop, Drop, and Roll!')" title="Hear this tip">🔊</button>
+          </p>
+          <ul>
+            <li>Know your escape route</li>
+            <li>Never hide during a fire</li>
+            <li>Test smoke alarms regularly</li>
+          </ul>
+          <div class="fun-fact">Did you know? Smoke is more dangerous than flames!</div>
+        </div>
+        <div class="module-card cyclone">
+          <div class="icon">🌀</div>
+          <h3>Cyclones</h3>
+          <p>Be prepared for strong winds!<br><span class="tip">Tip: Stay indoors and away from windows!</span>
+            <button class="tts-btn" onclick="speakTip('Stay indoors and away from windows!')" title="Hear this tip">🔊</button>
+          </p>
+          <ul>
+            <li>Secure loose objects outside</li>
+            <li>Keep emergency contacts handy</li>
+            <li>Follow official instructions</li>
+          </ul>
+          <div class="fun-fact">Did you know? Cyclones can last for days!</div>
+        </div>
+        <div class="module-card tsunami">
+          <div class="icon">🌊</div>
+          <h3>Tsunamis</h3>
+          <p>What to do if you hear a tsunami warning?<br><span class="tip">Tip: Move to higher ground immediately!</span>
+            <button class="tts-btn" onclick="speakTip('Move to higher ground immediately!')" title="Hear this tip">🔊</button>
+          </p>
+          <ul>
+            <li>Do not go to the shore to watch</li>
+            <li>Follow evacuation routes</li>
+            <li>Stay tuned to official alerts</li>
+          </ul>
+          <div class="fun-fact">Did you know? Tsunami waves can travel as fast as a jet plane!</div>
+        </div>
+      </div>
+      <div class="quiz-section">
+        <h3>Quick Quiz!</h3>
+
+        <div id="quiz-question"></div>
+        <div id="quiz-options"></div>
+        <div id="quiz-result"></div>
+        <button id="next-btn" class="hidden">Next</button>
+        <div id="quiz-score"></div>
+        <div id="quiz-badge" class="hidden" style="margin-top:1rem;"></div>
+        <button onclick="resetProgress()" class="reset-btn">Reset Progress</button>
+      </div>
+    <div class="mascot-area">
+      <div class="mascot" id="mascot">🦸‍♂️</div>
+      <div class="mascot-tip" id="mascot-tip">Stay safe! Click me for a tip!</div>
+    </div>
+    </section>
+    <section id="simulations">
+      <h2>Virtual Drills & Simulations</h2>
+      <p>Experience disaster scenarios and learn how to respond safely. Try our fun, animated drills!</p>
+      <button id="start-drill-btn">Start Earthquake Drill</button>
+      <div id="drill-area" class="hidden">
+        <div id="drill-timer"></div>
+        <div id="drill-step"></div>
+        <div id="drill-choices"></div>
+        <div id="drill-feedback"></div>
+        <button id="next-drill-btn" class="hidden">Next Step</button>
+        <div id="drill-badge" class="hidden" style="margin-top:1rem;"></div>
+      </div>
+      <div class="roleplay">
+        <h4>Role-play Exercise</h4>
+        <p>Pretend you are in a classroom during an earthquake. Where do you go? What do you do?</p>
+        <ul>
+          <li>Find the nearest safe spot</li>
+          <li>Help your friends</li>
+          <li>Wait for the teacher's instructions</li>
+        </ul>
+      </div>
+    </section>
+    <section id="alerts">
+      <h2>Real-time Alerts</h2>
+      <button onclick="showAlert()">Show Sample Alert</button>
+      <div id="alert-area" class="hidden alert-anim">[Alert Placeholder]</div>
+      <div class="alert-tips">
+        <h4>What to do when you get an alert?</h4>
+        <ul>
+          <li>Stay calm and read the message</li>
+          <li>Follow instructions from adults or authorities</li>
+          <li>Help others if you can</li>
+        </ul>
+      </div>
+    </section>
+    <section id="dashboard">
+      <h2>Admin Dashboard</h2>
+      <p>Track preparedness, drill participation, and compliance.</p>
+      <div class="dashboard-placeholder">
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h4>Preparedness Score</h4>
+            <div class="score-bar"><div class="score-fill" style="width: 80%"></div></div>
+            <span>80% Ready</span>
+          </div>
+          <div class="dashboard-card">
+            <h4>Drill Participation</h4>
+            <div class="score-bar"><div class="score-fill" style="width: 65%"></div></div>
+            <span>65% Students</span>
+          </div>
+          <div class="dashboard-card">
+            <h4>Knowledge Test</h4>
+            <div class="score-bar"><div class="score-fill" style="width: 90%"></div></div>
+            <span>90% Passed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 DisasterPrep. All rights reserved.</p>
+  </footer>
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+</body>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('service-worker.js').then(function(reg) {
+          console.log('Service Worker registered!', reg);
+        }).catch(function(err) {
+          console.log('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</html>
