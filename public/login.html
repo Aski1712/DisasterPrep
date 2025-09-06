@@ -6,46 +6,313 @@
   <title>Login | DisasterPrep</title>
   <link rel="stylesheet" href="style.css" />
   <style>
+    @keyframes simpleFloat {
+      0% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1); }
+      100% { transform: translateY(0px) scale(1); }
+    }
+    @keyframes zoomOut {
+      0% { opacity: 0; transform: scale(1.18); }
+      100% { opacity: 1; transform: scale(1); }
+    }
     @keyframes logoGlow {
-      0% { filter: drop-shadow(0 0 0 #e50914); }
-      50% { filter: drop-shadow(0 0 18px #e50914); }
-      100% { filter: drop-shadow(0 0 0 #e50914); }
+      0% { filter: drop-shadow(0 0 0 #4f8cff); }
+      50% { filter: drop-shadow(0 0 18px #4f8cff); }
+      100% { filter: drop-shadow(0 0 0 #4f8cff); }
     }
     @keyframes loginFadeIn {
       0% { opacity: 0; transform: scale(0.96); }
       100% { opacity: 1; transform: scale(1); }
     }
+    body.login-bg {
+      min-height: 100vh;
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center center/cover no-repeat, linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+    }
+    body.login-bg::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: linear-gradient(135deg, #43cea2cc 0%, #185a9dcc 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .auth-container, #splash {
+      position: relative;
+      z-index: 2;
+    }
     #splash {
-  position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
-  background: radial-gradient(circle at 60% 40%, #18181b 60%, #e50914 100%);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
-  transition: opacity 1.2s cubic-bezier(.77,0,.18,1);
-  will-change: opacity, visibility;
-}
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: radial-gradient(circle at 60% 40%, #eaf6fb 60%, #4f8cff 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 1.2s cubic-bezier(.77,0,.18,1);
+      will-change: opacity, visibility;
+    }
     #splash-logo {
       animation: logoGlow 2.2s infinite;
       transition: transform 0.5s cubic-bezier(.77,0,.18,1);
     }
     .auth-container {
-      opacity:0;
-      animation:loginFadeIn 2.2s 1.4s cubic-bezier(.77,0,.18,1) forwards;
-      will-change: opacity, transform;
+  background: linear-gradient(135deg, #43cea2 0%, #6a3093 100%);
+  box-shadow: 0 16px 48px 0 #222a, 0 0 0 8px #fff2 inset;
+  border-radius: 18px;
+  padding: 2.5rem 2.2rem 2.2rem 2.2rem;
+  max-width: 370px;
+  width: 100%;
+  margin: 0 auto;
+  opacity:0;
+  animation: zoomOut 1.2s 1.4s cubic-bezier(.77,0,.18,1) forwards, simpleFloat 3.2s 2.6s cubic-bezier(.77,0,.18,1) infinite;
+  will-change: opacity, transform;
+  position: relative;
+  z-index: 2;
+  border: 7px solid #222;
+  backdrop-filter: blur(8px);
+    }
+    .auth-container h2 {
+      font-size: 2rem;
+      font-weight: 700;
+  color: #fff;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    #login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+    #login-form input {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1.5px solid #43cea2;
+      background: #f7fafd;
+      color: #222;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px #3b3c3c22;
+    }
+    #login-form input:focus {
+      border: 1.5px solid #185a9d;
+      box-shadow: 0 4px 16px #43cea244;
+    }
+    #login-form button[type="submit"] {
+      background: linear-gradient(90deg, #43cea2 70%, #185a9d 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #43cea244;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    #login-form button[type="submit"]:hover {
+      background: linear-gradient(90deg, #185a9d 10%, #43cea2 100%);
+      box-shadow: 0 4px 16px #43cea244;
+      transform: scale(1.04);
+    }
+    .auth-error {
+      color: #185a9d;
+      font-size: 0.98rem;
+      margin-top: 0.2rem;
+      min-height: 1.2em;
+      text-align: center;
+    }
+    .auth-container p {
+      text-align: center;
+      margin-top: 0.7rem;
+      font-size: 1rem;
+  color: #fff;
+    }
+    .auth-container a {
+      color: #43cea2;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .auth-container a:hover {
+  color: #fff;
+    }
+    .social-login {
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+      margin: 1.7rem 0 0 0;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.1rem;
+      border-radius: 16px;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #43cea222;
+      background: #f7fafd;
+      color: #185a9d;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+      outline: none;
+      border: 2px solid #43cea2;
+      min-width: 110px;
+      justify-content: center;
+      position: relative;
+      margin: 0 0.2rem;
+    }
+    .social-btn .social-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      background: none;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px #43cea222;
+    }
+    #google-login {
+      border-color: #43cea2;
+      background: linear-gradient(90deg, #fff 60%, #43cea2 100%);
+  color: #fff;
+    }
+    #google-login:hover {
+      background: linear-gradient(90deg, #43cea2 70%, #fff 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px #43cea244;
+      transform: scale(1.06);
+    }
+    #linkedin-login {
+      border-color: #185a9d;
+      background: linear-gradient(90deg, #f7fafd 60%, #185a9d 100%);
+      color: #185a9d;
+    }
+    #linkedin-login:hover {
+      background: linear-gradient(90deg, #185a9d 70%, #f7fafd 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px #185a9d44;
+      transform: scale(1.06);
+    }
+    #github-login {
+      border-color: #6a3093;
+      background: linear-gradient(90deg, #f7fafd 60%, #6a3093 100%);
+      color: #6a3093;
+    }
+    #github-login:hover {
+      background: linear-gradient(90deg, #6a3093 70%, #f7fafd 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px #6a309344;
+      transform: scale(1.06);
+    }
+    @media (max-width: 600px) {
+      .social-login {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .social-btn {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+      }
+    }
+    #google-login {
+      border-color: #4f8cff;
+      background: linear-gradient(90deg, #fff 60%, #4f8cff 100%);
+      color: #4f8cff;
+    }
+    #google-login:hover {
+      background: linear-gradient(90deg, #4f8cff 70%, #fff 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px #4f8cff44;
+      transform: scale(1.06);
+    }
+    #linkedin-login {
+      border-color: #0a66c2;
+      background: linear-gradient(90deg, #eaf6fb 60%, #0a66c2 100%);
+      color: #0a66c2;
+    }
+    #linkedin-login:hover {
+      background: linear-gradient(90deg, #0a66c2 70%, #eaf6fb 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px #0a66c244;
+      transform: scale(1.06);
+    }
+    #github-login {
+      border-color: #222;
+      background: linear-gradient(90deg, #ffffff 60%, #3d3d3d 100%);
+      color: #222;
+    }
+    #github-login:hover {
+      background: linear-gradient(90deg, #f5f3f3 70%, #7d8080 100%);
+      color: #4f8cff;
+      box-shadow: 0 4px 16px #b3c6e744;
+      transform: scale(1.06);
+    }
+    .social-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      background: none;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px #4f8cff22;
+    }
+    @media (max-width: 600px) {
+      .auth-container p {
+        text-align: center;
+        margin-top: 0.7rem;
+        font-size: 1rem;
+        color: #222;
+      }
+      .divider {
+        width: 100%;
+        border-top: 1.5px solid #4f8cff;
+        margin: 1.5rem 0 1.2rem 0;
+        opacity: 0.7;
+      }
+      .social-login {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .social-btn {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .auth-container {
+        padding: 1.2rem 0.7rem;
+        max-width: 98vw;
+      }
+      #splash-logo {
+        width: 80px;
+        height: 80px;
+      }
     }
   </style>
 </head>
-<body>
+<body class="login-bg">
   <div id="splash">
     <div style="text-align:center;">
       <svg id="splash-logo" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:1.2rem;">
-  <circle cx="60" cy="60" r="56" stroke="#e50914" stroke-width="8" fill="#18181b"/>
-  <text x="50%" y="54%" text-anchor="middle" fill="#e50914" font-size="48" font-family="'Montserrat', 'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="bold" dy=".3em">D</text>
+  <circle cx="60" cy="60" r="56" stroke="#4f8cff" stroke-width="8" fill="#eaf6fb"/>
+  <text x="50%" y="54%" text-anchor="middle" fill="#4f8cff" font-size="48" font-family="'Montserrat', 'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="bold" dy=".3em">D</text>
       </svg>
-      <div style="color:#e50914;font-size:2.2rem;font-weight:700;letter-spacing:2px;animation:loginFadeIn 2.2s 1.2s forwards;">DisasterPrep</div>
+  <div style="color:#4f8cff;font-size:2.2rem;font-weight:700;letter-spacing:2px;animation:loginFadeIn 2.2s 1.2s forwards;">DisasterPrep</div>
     </div>
   </div>
   <div class="auth-container">
@@ -55,8 +322,32 @@
       <input type="password" id="login-password" placeholder="Password" required />
       <button type="submit">Login</button>
       <div id="login-error" class="auth-error"></div>
+      <div style="text-align:right; margin-top:0.3rem;">
+        <a href="#" style="color:#4f8cff; font-size:0.98rem; text-decoration:underline; font-weight:500;">Forgot password?</a>
+      </div>
     </form>
     <p>Don't have an account? <a href="register.html">Register</a></p>
+    <div class="divider"></div>
+    <div class="social-login">
+      <button class="social-btn" id="google-login">
+        <span class="social-icon">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" width="22" height="22" />
+        </span>
+        Google
+      </button>
+      <button class="social-btn" id="linkedin-login">
+        <span class="social-icon">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" width="22" height="22" />
+        </span>
+        LinkedIn
+      </button>
+      <button class="social-btn" id="github-login">
+        <span class="social-icon">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" width="22" height="22" />
+        </span>
+        GitHub
+      </button>
+    </div>
   </div>
   <script src="script.js"></script>
   <script>
